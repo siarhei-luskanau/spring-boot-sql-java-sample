@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.1</version>
+		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>siarhei.luskanau.sql.example</groupId>
@@ -17,7 +17,7 @@
 	<properties>
 		<commons.csv>1.14.1</commons.csv>
 		<java.version>17</java.version>
-		<mysql>26.7.0</mysql>
+		<mysql>26.10.0</mysql>
 	</properties>
 	<dependencies>
 		<dependency>
