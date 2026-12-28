@@ -38,4 +38,8 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - run: ./gradlew clean assemble test jar --stacktrace
+      - run: ./gradlew clean spotlessApply assemble test jar --stacktrace
+
+      - uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6 # v7.3.1
+        with:
+          commit_message: Spotless format

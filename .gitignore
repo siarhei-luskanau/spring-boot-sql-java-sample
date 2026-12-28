@@ -35,3 +35,4 @@ build/
 .gradle
 .kotlin
 /local.properties
+.DS_Store

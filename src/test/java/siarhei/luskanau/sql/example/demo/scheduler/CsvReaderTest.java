@@ -1,19 +1,18 @@
 package siarhei.luskanau.sql.example.demo.scheduler;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.time.DayOfWeek;
+import java.time.LocalTime;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.time.DayOfWeek;
-import java.time.LocalTime;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class CsvReaderTest {
@@ -28,10 +27,7 @@ public class CsvReaderTest {
     void testRead() {
         // Given
         String filename = "scheduler_test.csv";
-        CsvModel csvModel = new CsvModel(
-                LocalTime.of(10, 8),
-                List.of(DayOfWeek.FRIDAY)
-        );
+        CsvModel csvModel = new CsvModel(LocalTime.of(10, 8), List.of(DayOfWeek.FRIDAY));
         when(csvParser.parse("10:08", "10")).thenReturn(csvModel);
 
         // When

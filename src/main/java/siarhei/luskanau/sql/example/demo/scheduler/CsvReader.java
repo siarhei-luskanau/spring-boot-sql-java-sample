@@ -1,17 +1,16 @@
 package siarhei.luskanau.sql.example.demo.scheduler;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.CSVRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.util.ArrayList;
-import java.util.List;
 
 @Component
 public class CsvReader {
@@ -29,7 +28,8 @@ public class CsvReader {
 
         if (inputStream != null) {
             try (InputStreamReader reader = new InputStreamReader(inputStream)) {
-                Iterable<CSVRecord> records = CSVFormat.RFC4180.builder()
+                Iterable<CSVRecord> records = CSVFormat.RFC4180
+                        .builder()
                         .setHeader()
                         .setSkipHeaderRecord(true)
                         .get()

@@ -1,17 +1,16 @@
 package siarhei.luskanau.sql.example.demo.scheduler;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
+import static org.mockito.Mockito.*;
 
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.time.ZonedDateTime;
 import java.util.List;
-
-import static org.mockito.Mockito.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
 public class CsvCheckerTest {
@@ -28,12 +27,10 @@ public class CsvCheckerTest {
     @Test
     void testCheck_TriggersSchedulerActionWhenMatchFound() {
         // Given
-        ZonedDateTime currentTime = ZonedDateTime.of(2025, 3, 28, 15, 30, 0, 0, ZonedDateTime.now().getZone());
+        ZonedDateTime currentTime =
+                ZonedDateTime.of(2025, 3, 28, 15, 30, 0, 0, ZonedDateTime.now().getZone());
 
-        CsvModel csvModel = new CsvModel(
-                LocalTime.of(15, 30),
-                List.of(DayOfWeek.FRIDAY)
-        );
+        CsvModel csvModel = new CsvModel(LocalTime.of(15, 30), List.of(DayOfWeek.FRIDAY));
 
         List<CsvModel> csvModelList = List.of(csvModel);
         when(csvReader.read("scheduler.csv")).thenReturn(csvModelList);
@@ -48,12 +45,10 @@ public class CsvCheckerTest {
     @Test
     void testCheck_DoesNotTriggerSchedulerActionWhenNoMatch() {
         // Given
-        ZonedDateTime currentTime = ZonedDateTime.of(2025, 3, 28, 10, 0, 0, 0, ZonedDateTime.now().getZone());
+        ZonedDateTime currentTime =
+                ZonedDateTime.of(2025, 3, 28, 10, 0, 0, 0, ZonedDateTime.now().getZone());
 
-        CsvModel csvModel = new CsvModel(
-                LocalTime.of(15, 30),
-                List.of(DayOfWeek.MONDAY)
-        );
+        CsvModel csvModel = new CsvModel(LocalTime.of(15, 30), List.of(DayOfWeek.MONDAY));
 
         List<CsvModel> csvModelList = List.of(csvModel);
         when(csvReader.read("scheduler.csv")).thenReturn(csvModelList);

@@ -1,12 +1,11 @@
 package siarhei.luskanau.sql.example.demo.scheduler;
 
-import org.springframework.stereotype.Component;
-
 import java.time.DayOfWeek;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
+import org.springframework.stereotype.Component;
 
 @Component
 public class CsvParser {

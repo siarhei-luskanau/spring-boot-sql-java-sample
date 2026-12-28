@@ -1,5 +1,6 @@
 package siarhei.luskanau.sql.example.demo;
 
+import java.util.List;
 import org.springframework.data.jdbc.repository.query.Query;
 import org.springframework.data.repository.Repository;
 import org.springframework.data.repository.query.Param;
@@ -7,12 +8,9 @@ import siarhei.luskanau.sql.example.demo.model.TestModel1;
 import siarhei.luskanau.sql.example.demo.model.TestModel2;
 import siarhei.luskanau.sql.example.demo.model.TestModel3;
 
-import java.util.List;
-
 public interface TaskRepository extends Repository<TestModel1, Integer> {
 
-    @Query(
-            """
+    @Query("""
 SELECT T_VEHICLE_MAKE.*, COUNT(T_LOAN.id) AS sold_count
 FROM `loan-schema`.`m_loan` AS T_LOAN
   JOIN `asset-schema`.`asset` AS T_ASSET ON T_LOAN.id = T_ASSET.m_loan_id
@@ -23,16 +21,11 @@ WHERE T_LOAN.disbursedon_date >= :dateFrom
 GROUP BY T_VEHICLE_MAKE.id
 HAVING sold_count > :soldCount
 ORDER BY sold_count DESC
-            """
-    )
+            """)
     List<TestModel1> task1a(
-            @Param("dateFrom") String dateFrom,
-            @Param("dateTo") String dateTo,
-            @Param("soldCount") int soldCount
-    );
+            @Param("dateFrom") String dateFrom, @Param("dateTo") String dateTo, @Param("soldCount") int soldCount);
 
-    @Query(
-            """
+    @Query("""
 SELECT T_VEHICLE_MAKE.*, COUNT(T_LOAN.id) AS sold_count
 FROM `loan-schema`.`m_loan` AS T_LOAN
   JOIN `asset-schema`.`asset` AS T_ASSET ON T_LOAN.id = T_ASSET.m_loan_id
@@ -42,15 +35,10 @@ FROM `loan-schema`.`m_loan` AS T_LOAN
   RIGHT JOIN `asset-schema`.`vehicle_make` AS T_VEHICLE_MAKE ON T_VEHICLE_MODEL.vehicle_make_id = T_VEHICLE_MAKE.id
 GROUP BY T_VEHICLE_MAKE.id
 ORDER BY sold_count DESC
-            """
-    )
-    List<TestModel1> task1b(
-            @Param("dateFrom") String dateFrom,
-            @Param("dateTo") String dateTo
-    );
+            """)
+    List<TestModel1> task1b(@Param("dateFrom") String dateFrom, @Param("dateTo") String dateTo);
 
-    @Query(
-            """
+    @Query("""
 SELECT
   T_LP_SCHEDULE.loan_id,
   T_LP_SCHEDULE.duedate,
@@ -62,12 +50,10 @@ FROM `loan-schema`.`m_loan_repayment_schedule` AS T_LP_SCHEDULE
       AND T_2.duedate < T_LP_SCHEDULE.duedate
 WHERE T_LP_SCHEDULE.completed_derived = 0 AND T_2.loan_id IS NULL
 ORDER BY T_LP_SCHEDULE.loan_id, T_LP_SCHEDULE.duedate
-            """
-    )
+            """)
     List<TestModel2> task2();
 
-    @Query(
-            """
+    @Query("""
 SELECT T_union.loan_id, SUM(T_union.current_balance) AS current_balance
 FROM (
   (
@@ -85,7 +71,6 @@ FROM (
 ) as T_union
 GROUP BY T_union.loan_id
 ORDER BY T_union.loan_id
-            """
-    )
+            """)
     List<TestModel3> task3();
 }

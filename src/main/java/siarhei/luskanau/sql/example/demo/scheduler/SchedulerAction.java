@@ -13,4 +13,3 @@ public class SchedulerAction {
         log.info("######## SchedulerAction.executed ########");
     }
 }
-

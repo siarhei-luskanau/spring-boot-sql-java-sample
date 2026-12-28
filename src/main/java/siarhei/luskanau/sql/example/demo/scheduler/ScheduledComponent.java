@@ -1,14 +1,13 @@
 package siarhei.luskanau.sql.example.demo.scheduler;
 
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
 
 @Component
 public class ScheduledComponent {
@@ -18,10 +17,7 @@ public class ScheduledComponent {
     private final String timeZoneValue;
 
     @Autowired
-    public ScheduledComponent(
-            CsvChecker csvChecker,
-            @Value("${scheduler.timezone}") String timeZoneValue
-    ) {
+    public ScheduledComponent(CsvChecker csvChecker, @Value("${scheduler.timezone}") String timeZoneValue) {
         this.csvChecker = csvChecker;
         this.timeZoneValue = timeZoneValue;
     }
